@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Room{
+  id          Int    @id @default(autoincrement())
+  admin       Int    
+  roomCode    Int    @unique
+  roomName    String
+  password    String?
+  isPrivate   Boolean
+  lastActivity DateTime
+  createdAt   DateTime  @default(now())
+}
